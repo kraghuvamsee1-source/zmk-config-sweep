@@ -1,0 +1,49 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        /* Layer 0: Base QWERTY (L14/T14 aligned) */
+        default_layer {
+            bindings = <
+&kp Q  &kp W  &kp E  &kp R  &kp T            &kp Y  &kp U  &kp I      &kp O    &kp P
+&kp A  &kp S  &kp D  &kp F  &kp G            &kp H  &kp J  &kp K      &kp L    &kp SEMI
+&mt LSHFT Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH
+                     &lt 1 BSPC  &mt LCTRL SPACE    &lt 2 RET  &lt 3 TAB
+            >;
+        };
+
+        /* Layer 1: Numbers & Symbols (Mirrored to ThinkPad top row) */
+        num_sym_layer {
+            bindings = <
+&kp N1     &kp N2     &kp N3     &kp N4     &kp N5         &kp N6    &kp N7     &kp N8    &kp N9    &kp N0
+&kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT      &kp CARET &kp AMPS   &kp STAR  &kp LPAR  &kp RPAR
+&kp GRAVE  &kp TILDE  &kp MINUS  &kp UNDER  &kp EQUAL      &kp PLUS  &kp LBKT   &kp RBKT  &kp BSLH  &kp SQT
+                                 &trans     &kp SPACE      &kp RET   &mo 3
+            >;
+        };
+
+        /* Layer 2: ThinkPad Navigation & Modifiers */
+        nav_layer {
+            bindings = <
+&kp ESC    &kp TAB    &kp LGUI   &kp LALT   &kp PSCRN      &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &kp DEL
+&kp LCTRL  &kp LSHFT  &kp LALT   &kp LGUI   &kp CAPS       &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &kp BSPC
+&kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)      &kp INS   &none      &none      &none      &kp RET
+                                 &mo 3      &kp SPACE      &kp RET   &trans
+            >;
+        };
+
+        /* Layer 3: Bluetooth Switching (L14/T14) & Function Keys */
+        bt_fn_layer {
+            bindings = <
+&kp F1      &kp F2      &kp F3      &kp F4  &kp F5       &kp F6  &kp F7  &kp F8  &kp F9   &kp F10
+&bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none &none       &none   &none   &none   &kp F11  &kp F12
+&bt BT_CLR  &none       &none       &none   &bootloader  &bootloader &none &none &none    &none
+                                    &trans  &trans       &trans  &trans
+            >;
+        };
+    };
+};
